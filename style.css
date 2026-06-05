@@ -1,0 +1,133 @@
+/* Custom CSS for specific editorial interactions  */
+
+body {
+  background-color: #0a0a0a;
+  color: #f9f6f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none; /* Hide default cursor for custom cursor */
+}
+
+/* Selection styling */
+::selection {
+  background-color: #9ba993;
+  color: #0a0a0a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ba993;
+}
+
+/* Underline reveal interaction */
+.hover-underline {
+  position: relative;
+  display: inline-block;
+}
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Project Image Scale Interaction */
+.project-image {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card:hover .project-image {
+  transform: scale(1.07);
+}
+
+/* Magnetic Button Glow */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+}
+.btn-magnetic::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: #9ba993;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.btn-magnetic:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+.btn-magnetic:hover {
+  color: #0a0a0a;
+  border-color: #9ba993;
+}
+
+/* Scroll Reveal Base Classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Cursor styling */
+#custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background-color: #f9f6f0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s,
+    height 0.3s,
+    background-color 0.3s,
+    mix-blend-mode 0.3s;
+}
+#custom-cursor.hovered {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(155, 169, 147, 0.2);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(155, 169, 147, 0.5);
+  mix-blend-mode: difference;
+}
+
+/* Hide cursor on mobile for better touch experience */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  #custom-cursor {
+    display: none;
+  }
+}
